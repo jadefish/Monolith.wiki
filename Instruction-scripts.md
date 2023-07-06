@@ -1,6 +1,4 @@
-An instruction script is a file containing operations to be performed on an input OpenCore configuration property list file.
-
-All instructions must be contained to a single line and use a dot-delimited (`.`, U+002E FULL STOP) path to identify nested plist structures.
+An instruction script is a file containing operations perform on an OpenCore configuration property list file.
 
 ```c
 set("Misc.Debug.DisableWatchDog", true)
@@ -10,6 +8,8 @@ set("DeviceProperties.Add.PciRoot(0x0)/Pci(0x1f,0x3).layout-id", 21) // any char
 
 ## Syntax
 
+* Instructions cannot span multiple lines
+* Plist paths are dot-delimited (`.`, U+002E FULL STOP) strings (supporting integer keys for array access)
 * Parentheses are required when calling instructions
 * Strings must be quoted
 * Commas separate arguments
